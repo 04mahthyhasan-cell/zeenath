@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Zap, Sun, ShieldAlert, Cpu, Lightbulb, Settings, ArrowRight } from 'lucide-react';
+import { Zap, ShieldAlert, Settings, ArrowRight, Wind, Droplets, Grid, Image as ImageIcon } from 'lucide-react';
 
 interface ServicesSectionProps {
   onOpenQuoteModal: () => void;
@@ -10,45 +10,51 @@ interface ServicesSectionProps {
 export default function ServicesSection({ onOpenQuoteModal }: ServicesSectionProps) {
   const services = [
     {
-      icon: Zap,
-      title: 'Electrical Wiring & Upgrades',
-      description: 'Complete rewiring for new constructions, historic homes, and commercial spaces with safety code assurance.',
-      badge: 'Popular',
+      icon: Wind,
+      title: 'Air-Conditioning, Ventilations & Air Filtration Systems Installation & Maintenance',
+      description: 'Comprehensive installation, preventative maintenance, ducting, and chiller repairs for optimal indoor climate and air filtration in Dubai.',
+      badge: 'HVAC Systems',
     },
     {
-      icon: Lightbulb,
-      title: 'Smart Lighting Design',
-      description: 'Custom indoor & architectural exterior LED lighting systems, dimmers, and automated smart controls.',
-      badge: 'Efficient',
-    },
-    {
-      icon: Cpu,
-      title: 'Panel & Circuit Breakers',
-      description: 'Heavy-capacity breaker panel upgrades to support high-power machinery, modern appliances, and EV chargers.',
-      badge: 'Essential',
-    },
-    {
-      icon: ShieldAlert,
-      title: '24/7 Emergency Repairs',
-      description: 'Rapid response for sudden power outages, burnt breakers, exposed wires, and critical electrical hazards.',
-      badge: '24/7 Response',
-    },
-    {
-      icon: Sun,
-      title: 'Solar & Renewable Systems',
-      description: 'Clean energy solar panel installations, battery storage integration, and grid tie-in solutions.',
-      badge: 'Eco Friendly',
+      icon: Droplets,
+      title: 'Plumbing & Sanitary Installation',
+      description: 'Full sanitary pipework installation, drainage systems, water pump maintenance, and fixture fitting for commercial & residential buildings.',
+      badge: 'Plumbing',
     },
     {
       icon: Settings,
-      title: 'Industrial Mechanical Power',
-      description: '3-phase power distribution, motor controls, transformer setups, and routine commercial maintenance.',
-      badge: 'Industrial',
+      title: 'Electromechanical Equipment Installation and Maintenance',
+      description: 'Heavy MEP equipment servicing, motor control centers, industrial machinery installation, and routine mechanical maintenance.',
+      badge: 'MEP Equipment',
+    },
+    {
+      icon: Zap,
+      title: 'Electrical Fittings & Fixtures Repairing & Maintenance',
+      description: 'Complete electrical wiring, main distribution panel upgrades, lighting fixtures repair, and 24/7 power diagnostic troubleshooting.',
+      badge: 'Electrical',
+    },
+    {
+      icon: ShieldAlert,
+      title: 'Fire Retardant Lining Materials Installation',
+      description: 'Specialized passive fire protection, certified fire-retardant wall/ceiling linings, and firestopping systems adhering to UAE civil defense codes.',
+      badge: 'Fire Protection',
+    },
+    {
+      icon: ImageIcon,
+      title: 'Wallpaper Fixing Works',
+      description: 'High-end decorative wallpaper application, fabric wall coverings, and precision vinyl fixing for luxury residential & commercial interiors.',
+      badge: 'Wallpaper',
+    },
+    {
+      icon: Grid,
+      title: 'Floor & Wall Tiling Works',
+      description: 'Expert ceramic, porcelain, marble, and granite wall & floor tiling installation for bathroom, kitchen, and commercial fit-outs.',
+      badge: 'Tiling & Flooring',
     },
   ];
 
   return (
-    <section id="services" className="py-24 bg-bg-soft relative overflow-hidden">
+    <section id="services" className="py-24 bg-bg-soft relative z-10 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4">
         {/* Section Header */}
         <motion.div
@@ -59,20 +65,20 @@ export default function ServicesSection({ onOpenQuoteModal }: ServicesSectionPro
           className="text-center max-w-3xl mx-auto mb-16 space-y-4"
         >
           <div className="inline-flex items-center gap-2 text-primary bg-primary/10 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
-            <Zap className="w-4 h-4 text-primary" />
-            <span>Our Comprehensive Solutions</span>
+            <Settings className="w-4 h-4 text-primary" />
+            <span>Licensed Activities</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-text-main leading-tight">
-            Powering Your Property with <span className="text-primary">Professional Service</span>
+            Our 7 Licensed <span className="text-primary">Electromechanical Services</span>
           </h2>
 
           <p className="text-text-secondary text-base leading-relaxed">
-            We provide full-spectrum electrical and mechanical solutions tailored to residential, commercial, and industrial clients.
+            Delivering DED-licensed MEP contracting, fire safety protection, and interior finishing solutions across Dubai with certified engineers.
           </p>
         </motion.div>
 
-        {/* Services Grid */}
+        {/* 7 Services Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {services.map((service, idx) => {
             const Icon = service.icon;
@@ -82,7 +88,7 @@ export default function ServicesSection({ onOpenQuoteModal }: ServicesSectionPro
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
+                transition={{ duration: 0.5, delay: idx * 0.08 }}
                 whileHover={{ y: -8, scale: 1.01 }}
                 className="bg-white rounded-3xl p-8 shadow-card border border-border hover:border-primary/50 hover:shadow-2xl transition duration-300 group relative flex flex-col justify-between"
               >

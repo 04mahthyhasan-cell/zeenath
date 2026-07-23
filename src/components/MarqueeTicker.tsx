@@ -1,17 +1,17 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Zap } from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
 
 export default function MarqueeTicker() {
   const items = [
-    'Short Circuit Repair',
-    'Panel Repairs & Upgrades',
-    'Full Wiring Installation',
-    'Diagnosis & Inspection',
-    'Lighting Upgrades',
-    'Solar Energy Solutions',
-    '24/7 Emergency Service',
+    'Air-Conditioning & Ventilation',
+    'Plumbing & Sanitary Installation',
+    'Electromechanical Equipment Maintenance',
+    'Electrical Fittings & Fixtures Repair',
+    'Fire Retardant Lining Materials',
+    'Wallpaper & Floor/Wall Tiling',
+    'Licensed MEP Contracting Dubai',
   ];
 
   const marqueeItems = [...items, ...items, ...items];
@@ -21,13 +21,13 @@ export default function MarqueeTicker() {
       <div className="flex whitespace-nowrap overflow-hidden">
         <motion.div
           animate={{ x: ['0%', '-50%'] }}
-          transition={{ repeat: Infinity, duration: 25, ease: 'linear' }}
+          transition={{ repeat: Infinity, duration: 30, ease: 'linear' }}
           className="flex items-center gap-8 font-heading font-extrabold text-sm md:text-base tracking-wider uppercase"
         >
           {marqueeItems.map((text, idx) => (
             <div key={idx} className="flex items-center gap-6">
               <span>{text}</span>
-              <Zap className="w-4 h-4 fill-accent-gold text-accent-gold flex-shrink-0 animate-pulse" />
+              <ShieldCheck className="w-4 h-4 text-accent-gold flex-shrink-0" />
             </div>
           ))}
         </motion.div>
