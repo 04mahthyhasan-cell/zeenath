@@ -14,32 +14,32 @@ export default function EmergencyBanner({ onOpenQuoteModal }: EmergencyBannerPro
         <div className="lg:col-span-8 space-y-4">
           <div className="inline-flex items-center gap-2 bg-status-danger/10 border border-status-danger/30 px-3.5 py-1 rounded-full text-status-danger text-xs font-bold uppercase tracking-wider">
             <ShieldAlert className="w-4 h-4 animate-bounce" />
-            <span>24/7 Emergency Dispatch</span>
+            <span>Urgent MEP Repair & Support</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl font-extrabold font-heading text-white leading-tight">
-            Need a Licensed Electrician Right Now? <br className="hidden sm:inline" />
-            <span className="text-accent-gold">Get in Touch Today</span>
+            Need Licensed Electromechanical Repair in Dubai? <br className="hidden sm:inline" />
+            <span className="text-accent-gold">Call Our Direct Line Today</span>
           </h2>
 
           <p className="text-slate-300 text-base max-w-2xl">
-            Sparking breakers, power loss, or exposed wiring? Don&apos;t risk electrical fires. Our emergency unit is standing by to dispatch certified master electricians immediately.
+            Air conditioning failure, sudden electrical short circuit, or urgent plumbing leak? Our Dubai engineering unit is standing by to assist your property.
           </p>
 
           <div className="flex flex-wrap items-center gap-4 pt-2">
             <a
-              href="tel:+10001234567"
+              href="tel:+971545491252"
               className="inline-flex items-center gap-2 bg-accent-gold text-bg-dark font-bold text-sm px-6 py-3.5 rounded-xl shadow-glowGold hover:bg-accent-goldHover transition transform hover:-translate-y-0.5"
             >
               <Phone className="w-4 h-4 fill-current" />
-              <span>Call +1 (000) 123-4567</span>
+              <span>Call +971 54 549 1252</span>
             </a>
 
             <button
               onClick={onOpenQuoteModal}
               className="inline-flex items-center gap-2 bg-bg-cardDark hover:bg-border-dark text-white font-bold text-sm px-6 py-3.5 rounded-xl border border-border-dark transition"
             >
-              <span>Schedule Inspection</span>
+              <span>Schedule Site Inspection</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>

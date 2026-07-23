@@ -1,23 +1,70 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { useEffect, useState, useRef } from 'react';
+import { motion, useMotionValue, useSpring } from 'framer-motion';
 
 export default function CustomCursor() {
-  const [mousePosition, setMousePosition] = useState({ x: -100, y: -100 });
   const [isHovered, setIsHovered] = useState(false);
   const [isClicking, setIsClicking] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
+  const [isOverModal, setIsOverModal] = useState(false);
+
+  // High-performance Motion Values
+  const mouseX = useMotionValue(-100);
+  const mouseY = useMotionValue(-100);
+
+  // Smooth springs
+  const springConfig = { damping: 30, stiffness: 400, mass: 0.2 };
+  const gearX = useSpring(mouseX, springConfig);
+  const gearY = useSpring(mouseY, springConfig);
+
+  const coreX = useSpring(mouseX, { damping: 40, stiffness: 1000, mass: 0.1 });
+  const coreY = useSpring(mouseY, { damping: 40, stiffness: 1000, mass: 0.1 });
+
+  const hoverRef = useRef(false);
+  const modalRef = useRef(false);
 
   useEffect(() => {
-    // Only run on desktop devices with pointer input
+    // Disable on touch / mobile devices
     if (window.matchMedia('(pointer: coarse)').matches) {
       return;
     }
 
     const onMouseMove = (e: MouseEvent) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
+      mouseX.set(e.clientX);
+      mouseY.set(e.clientY);
+
       if (!isVisible) setIsVisible(true);
+
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+
+      // Detect if pointer is inside any modal dialog or popup container
+      const insideModal = Boolean(
+        target.closest('[role="dialog"]') ||
+        target.closest('.modal-content') ||
+        target.closest('.fixed.inset-0.z-50')
+      );
+
+      if (insideModal !== modalRef.current) {
+        modalRef.current = insideModal;
+        setIsOverModal(insideModal);
+      }
+
+      // Check interactive elements (only when outside modals)
+      const isInteractive = !insideModal && Boolean(
+        target.closest('a') ||
+        target.closest('button') ||
+        target.closest('input') ||
+        target.closest('select') ||
+        target.closest('textarea') ||
+        target.closest('[role="button"]')
+      );
+
+      if (isInteractive !== hoverRef.current) {
+        hoverRef.current = isInteractive;
+        setIsHovered(isInteractive);
+      }
     };
 
     const onMouseDown = () => setIsClicking(true);
@@ -25,81 +72,63 @@ export default function CustomCursor() {
     const onMouseLeave = () => setIsVisible(false);
     const onMouseEnter = () => setIsVisible(true);
 
-    const handleHoverStart = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      if (
-        target.closest('a') ||
-        target.closest('button') ||
-        target.closest('input') ||
-        target.closest('select') ||
-        target.closest('textarea') ||
-        target.closest('[role="button"]')
-      ) {
-        setIsHovered(true);
-      } else {
-        setIsHovered(false);
-      }
-    };
-
-    window.addEventListener('mousemove', onMouseMove);
-    window.addEventListener('mousemove', handleHoverStart);
-    window.addEventListener('mousedown', onMouseDown);
-    window.addEventListener('mouseup', onMouseUp);
+    window.addEventListener('mousemove', onMouseMove, { passive: true });
+    window.addEventListener('mousedown', onMouseDown, { passive: true });
+    window.addEventListener('mouseup', onMouseUp, { passive: true });
     document.addEventListener('mouseleave', onMouseLeave);
     document.addEventListener('mouseenter', onMouseEnter);
 
     return () => {
       window.removeEventListener('mousemove', onMouseMove);
-      window.removeEventListener('mousemove', handleHoverStart);
       window.removeEventListener('mousedown', onMouseDown);
       window.removeEventListener('mouseup', onMouseUp);
       document.removeEventListener('mouseleave', onMouseLeave);
       document.removeEventListener('mouseenter', onMouseEnter);
     };
-  }, [isVisible]);
+  }, [isVisible, mouseX, mouseY]);
 
-  if (!isVisible) return null;
+  // Hide custom cursor completely when over modal or invisible
+  if (!isVisible || isOverModal) return null;
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-[9999] overflow-hidden">
-      {/* Outer Rotating Mechanical Gear / Electric Voltage Ring */}
+    <div className="pointer-events-none fixed inset-0 z-[99999] overflow-hidden select-none">
+      {/* Outer Mechanical Gear & Voltage Ring */}
       <motion.div
-        className="fixed top-0 left-0 rounded-full border border-accent-gold/60 flex items-center justify-center pointer-events-none"
-        animate={{
-          x: mousePosition.x - (isHovered ? 28 : 20),
-          y: mousePosition.y - (isHovered ? 28 : 20),
-          scale: isClicking ? 0.75 : isHovered ? 1.4 : 1,
-          rotate: 360,
-        }}
-        transition={{
-          x: { type: 'spring', stiffness: 500, damping: 28, mass: 0.5 },
-          y: { type: 'spring', stiffness: 500, damping: 28, mass: 0.5 },
-          scale: { duration: 0.15 },
-          rotate: { repeat: Infinity, duration: 8, ease: 'linear' },
-        }}
+        className="fixed top-0 left-0 rounded-full border border-accent-gold/70 flex items-center justify-center pointer-events-none will-change-transform"
         style={{
+          x: gearX,
+          y: gearY,
+          translateX: isHovered ? -28 : -20,
+          translateY: isHovered ? -28 : -20,
           width: isHovered ? 56 : 40,
           height: isHovered ? 56 : 40,
         }}
-      >
-        {/* Gear Teeth Accent */}
-        <div className="absolute inset-0 rounded-full border border-dashed border-primary-light/80 animate-spin" style={{ animationDuration: '12s' }} />
-      </motion.div>
-
-      {/* Inner Glowing Electric Volt Spark Core */}
-      <motion.div
-        className="fixed top-0 left-0 w-3 h-3 bg-accent-gold rounded-full pointer-events-none shadow-glowGold"
         animate={{
-          x: mousePosition.x - 6,
-          y: mousePosition.y - 6,
-          scale: isClicking ? 1.6 : isHovered ? 0.6 : 1,
+          scale: isClicking ? 0.75 : isHovered ? 1.35 : 1,
+          rotate: 360,
         }}
         transition={{
-          x: { type: 'spring', stiffness: 1000, damping: 40 },
-          y: { type: 'spring', stiffness: 1000, damping: 40 },
+          scale: { duration: 0.15 },
+          rotate: { repeat: Infinity, duration: 8, ease: 'linear' },
         }}
       >
-        {/* Pulsing Electric Center Spark */}
+        <div className="absolute inset-0 rounded-full border border-dashed border-primary-light/80 animate-spin" style={{ animationDuration: '10s' }} />
+      </motion.div>
+
+      {/* Inner Electric Spark Core */}
+      <motion.div
+        className="fixed top-0 left-0 w-3.5 h-3.5 bg-accent-gold rounded-full pointer-events-none shadow-glowGold will-change-transform"
+        style={{
+          x: coreX,
+          y: coreY,
+          translateX: -7,
+          translateY: -7,
+        }}
+        animate={{
+          scale: isClicking ? 1.5 : isHovered ? 0.6 : 1,
+        }}
+        transition={{ duration: 0.15 }}
+      >
         <span className="absolute inset-0 rounded-full bg-primary-light/70 animate-ping opacity-75" />
       </motion.div>
     </div>

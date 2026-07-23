@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, Tag } from 'lucide-react';
+import { Tag, Building2 } from 'lucide-react';
 
 export default function ProjectsGallery() {
   const [filter, setFilter] = useState('All');
@@ -11,49 +11,49 @@ export default function ProjectsGallery() {
   const projects = [
     {
       id: 1,
-      title: 'Commercial Office Rewiring',
+      title: 'Commercial HVAC & Ventilation Project',
       category: 'Commercial',
       image: '/images/2026/06/Project-1.jpg',
-      description: 'Complete 3-phase power overhaul and energy efficient LED retrofitting for a 5-story tech corporate building.',
+      description: '[Real project photo & description slot — to be provided by client]',
     },
     {
       id: 2,
-      title: 'Solar Energy Grid Installation',
-      category: 'Solar',
+      title: 'Fire Retardant Lining Installation',
+      category: 'Fire Safety',
       image: '/images/2026/06/New-Project-15.jpg',
-      description: '50kW rooftop solar panel system with battery storage integration for zero-carbon emissions.',
+      description: '[Certified passive fire protection project details — to be provided by client]',
     },
     {
       id: 3,
-      title: 'Industrial Substation Upgrade',
+      title: 'Industrial Electromechanical Maintenance',
       category: 'Industrial',
       image: '/images/2026/06/New-Project-2026-06-25T134819.982.jpg',
-      description: 'Heavy duty motor control centers and main distribution panel replacement for a manufacturing facility.',
+      description: '[Equipment maintenance case study — to be provided by client]',
     },
     {
       id: 4,
-      title: 'Residential Smart Automation',
+      title: 'Residential Plumbing & Sanitary Fit-Out',
       category: 'Residential',
       image: '/images/2026/06/New-Project-2026-06-25T135043.041.jpg',
-      description: 'Custom architectural lighting automation, outdoor security power grids, and smart main panel setup.',
+      description: '[Sanitary installation showcase — to be provided by client]',
     },
     {
       id: 5,
-      title: 'High-Voltage Transformer Testing',
-      category: 'Industrial',
+      title: 'Electrical Fittings & Panel Servicing',
+      category: 'Commercial',
       image: '/images/2026/06/New-Project-2026-06-25T135730.631.jpg',
-      description: 'Annual diagnostic maintenance and load testing for commercial high-voltage power lines.',
+      description: '[Electrical panel maintenance slot — to be provided by client]',
     },
     {
       id: 6,
-      title: 'Multi-Vehicle EV Charging Hub',
-      category: 'Commercial',
+      title: 'Interior Wall & Floor Tiling Project',
+      category: 'Interior Fit-Out',
       image: '/images/2026/06/New-Project-2026-06-25T140421.270.jpg',
-      description: 'Installation of Level 3 DC Fast Chargers for fleet vehicles with smart metering software.',
+      description: '[Interior finishing photos & specs — to be provided by client]',
     },
   ];
 
-  const categories = ['All', 'Commercial', 'Residential', 'Solar', 'Industrial'];
+  const categories = ['All', 'Commercial', 'Residential', 'Industrial', 'Fire Safety', 'Interior Fit-Out'];
 
   const filteredProjects = filter === 'All'
     ? projects
@@ -72,15 +72,15 @@ export default function ProjectsGallery() {
         >
           <div className="inline-flex items-center gap-2 text-accent-gold bg-accent-gold/10 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border border-accent-gold/30">
             <Tag className="w-4 h-4" />
-            <span>Proven Track Record</span>
+            <span>Dubai Projects Portfolio</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-white leading-tight">
-            Our Recent <span className="text-accent-gold">Electrical Projects</span>
+            Our Electromechanical <span className="text-accent-gold">Projects Showcase</span>
           </h2>
 
           <p className="text-text-muted text-base">
-            Explore how our master electricians deliver precision, safety, and modern engineering across diverse industries.
+            Demonstrating compliance, safety, and precision execution across MEP and interior fit-out developments in Dubai.
           </p>
         </motion.div>
 
@@ -117,12 +117,12 @@ export default function ProjectsGallery() {
                 className="bg-bg-cardDark rounded-3xl overflow-hidden shadow-card border border-border-dark group hover:border-accent-gold/40 transition duration-300 flex flex-col justify-between"
               >
                 <div>
-                  <div className="relative aspect-[16/10] overflow-hidden bg-bg-dark">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-bg-dark flex items-center justify-center">
                     <Image
                       src={project.image}
                       alt={project.title}
                       fill
-                      className="object-cover group-hover:scale-110 transition duration-700"
+                      className="object-cover group-hover:scale-110 transition duration-700 opacity-80"
                       sizes="(max-width: 768px) 100vw, 33vw"
                     />
                     <div className="absolute top-3 left-3 bg-bg-dark/90 backdrop-blur-md text-accent-gold text-[11px] font-bold px-3 py-1 rounded-full uppercase border border-border-dark">
@@ -134,16 +134,16 @@ export default function ProjectsGallery() {
                     <h3 className="font-heading font-bold text-lg text-white group-hover:text-accent-gold transition">
                       {project.title}
                     </h3>
-                    <p className="text-text-muted text-xs leading-relaxed">
+                    <p className="text-text-muted text-xs leading-relaxed italic">
                       {project.description}
                     </p>
                   </div>
                 </div>
 
                 <div className="px-6 pb-6 pt-2">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-accent-gold group-hover:text-white transition">
-                    <span>View Project Details</span>
-                    <ExternalLink className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition duration-200" />
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400">
+                    <Building2 className="w-3.5 h-3.5 text-accent-gold" />
+                    <span>Dubai Site Reference</span>
                   </span>
                 </div>
               </motion.div>

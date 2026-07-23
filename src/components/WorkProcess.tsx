@@ -8,20 +8,20 @@ export default function WorkProcess() {
     {
       number: '01',
       icon: ClipboardCheck,
-      title: 'Consultation & Site Inspection',
-      description: 'Our licensed electricians assess your property, evaluate voltage requirements, and perform full safety diagnostics.',
+      title: 'Site Inspection & Engineering Assessment',
+      description: 'Our licensed engineers evaluate your property in Dubai, inspect AC/electrical/plumbing loads, and determine exact MEP specifications.',
     },
     {
       number: '02',
       icon: FileText,
-      title: 'Custom Solution & Fixed Quote',
-      description: 'We deliver a detailed project plan with transparent, fixed-rate pricing and zero hidden fees before work starts.',
+      title: 'Transparent Scope & Fixed-Rate Proposal',
+      description: 'We deliver an official itemized proposal with clear cost breakdown, material specifications, and regulatory compliance details.',
     },
     {
       number: '03',
       icon: CheckCircle,
-      title: 'Flawless Execution & Inspection',
-      description: 'Our team completes the wiring or installation to exact electrical code standards, followed by thorough quality testing.',
+      title: 'Certified Execution & Safety Testing',
+      description: 'Our technical team carries out installation or repair strictly following Dubai Municipality and civil safety codes, ending with full testing.',
     },
   ];
 
@@ -36,15 +36,15 @@ export default function WorkProcess() {
           className="text-center max-w-2xl mx-auto mb-16 space-y-4"
         >
           <div className="inline-flex items-center gap-2 text-accent-gold bg-accent-gold/10 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border border-accent-gold/30">
-            <span>Seamless Workflow</span>
+            <span>Engineering Process</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-white leading-tight">
-            Our Simple <span className="text-accent-gold">Work Process</span>
+            Our Streamlined <span className="text-accent-gold">Contracting Workflow</span>
           </h2>
 
           <p className="text-text-muted text-base">
-            From emergency house calls to large commercial developments, our streamlined process guarantees quality results on time.
+            From initial site evaluation to final quality audit, we deliver compliant MEP services across Dubai.
           </p>
         </motion.div>
 

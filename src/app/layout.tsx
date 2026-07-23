@@ -16,9 +16,18 @@ const kanit = Kanit({
 });
 
 export const metadata: Metadata = {
-  title: 'Eltrix - Powering Your Home With Trusted Electrical Services',
-  description: 'Expert Electrical & Mechanical Solutions, 24/7 Emergency Repairs, Wiring, Lighting Design, and Solar Installation by Certified Electricians.',
-  keywords: ['Electrical Services', 'Electrician', 'Solar Panel Installation', 'Wiring', 'Emergency Electrician', 'Eltrix'],
+  title: 'Zeenat Al Kaun Electro Mechanical L.L.C - MEP & Electromechanical Contracting Dubai',
+  description: 'Licensed Electromechanical Contracting & Maintenance in Dubai, UAE (DED License #1634315). Air Conditioning, Plumbing, Electrical Fittings, Fire Retardant Lining, and Interior Fit-Out.',
+  keywords: [
+    'Electromechanical Contractor Dubai',
+    'MEP Company Dubai',
+    'AC Maintenance Business Bay',
+    'Plumbing Services Dubai',
+    'Electrical Repair Dubai',
+    'Fire Retardant Lining UAE',
+    'Zeenat Al Kaun Electro Mechanical',
+    'Interior Fit-Out Tiling Dubai',
+  ],
 };
 
 export default function RootLayout({
@@ -28,7 +37,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${jakarta.variable} ${kanit.variable}`}>
-      <body className="antialiased selection:bg-brand-primary selection:text-brand-dark">
+      <body className="antialiased selection:bg-primary selection:text-text-white">
         {children}
       </body>
     </html>

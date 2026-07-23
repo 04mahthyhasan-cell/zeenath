@@ -1,39 +1,39 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ShieldCheck, Clock, DollarSign, Award, CheckCircle2, ThumbsUp } from 'lucide-react';
+import { ShieldCheck, Clock, DollarSign, Award, CheckCircle2, Building2 } from 'lucide-react';
 
 export default function WhyChooseUs() {
   const reasons = [
     {
       icon: ShieldCheck,
-      title: 'Certified & Licensed Master Team',
-      description: 'Every electrician on our team holds state master certifications, complete insurance, and background verification.',
+      title: 'DED Licensed & Regulated Entity',
+      description: 'Fully registered in Dubai under DED License #1634315, Dubai Chamber Membership #691523, and Commercial Register #2885918.',
     },
     {
-      icon: Clock,
-      title: '24/7 Emergency Dispatch',
-      description: 'Power outages don’t follow business hours. Our standby emergency units arrive rapidly with fully stocked service trucks.',
-    },
-    {
-      icon: DollarSign,
-      title: 'Upfront Transparent Pricing',
-      description: 'No hidden fees or unexpected surcharges. We provide clear, itemized quotes before any tools touch your electrical panel.',
+      icon: Building2,
+      title: 'Full Multi-Trade MEP Capability',
+      description: 'Single-source contractor for Air-Conditioning & Ventilation, Plumbing, Electrical maintenance, and Electromechanical equipment.',
     },
     {
       icon: Award,
-      title: '100% Quality & Safety Guarantee',
-      description: 'We back all wiring, lighting, and circuit upgrades with our 1-year comprehensive warranty and code guarantee.',
+      title: 'Certified Fire Retardant Materials',
+      description: 'Specialized installation of passive fire protection lining materials adhering strictly to UAE civil safety codes.',
+    },
+    {
+      icon: DollarSign,
+      title: 'Transparent Itemized Estimations',
+      description: 'No hidden surcharges. We provide clear, itemized technical proposals before starting any installation or repair.',
     },
     {
       icon: CheckCircle2,
-      title: 'Full Electrical Code Compliance',
-      description: 'We obtain necessary city permits, schedule official inspector walk-throughs, and strictly adhere to National Electrical Code standards.',
+      title: 'Code-Compliant Engineering',
+      description: 'All work is executed to meet Dubai Municipality and safety authority regulations for commercial & residential buildings.',
     },
     {
-      icon: ThumbsUp,
-      title: 'Clean, Punctual & Respectful Service',
-      description: 'We value your property. Our technicians wear shoe covers, protect floor surfaces, and clean up completely before leaving.',
+      icon: Clock,
+      title: 'Responsive Dubai Dispatch',
+      description: 'Headquartered in Business Bay (Bay Square), ensuring rapid service response for facilities across metropolitan Dubai.',
     },
   ];
 
@@ -48,15 +48,15 @@ export default function WhyChooseUs() {
           className="text-center max-w-3xl mx-auto mb-16 space-y-4"
         >
           <div className="inline-flex items-center gap-2 text-primary bg-primary/10 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
-            <span>Why Choose Us</span>
+            <span>Why Choose Zeenat Al Kaun</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-text-main leading-tight">
-            Why We&apos;re Your Trusted <span className="text-primary">Electrical Partner</span>
+            Your Trusted Partner for <span className="text-primary">Electromechanical Contracting</span>
           </h2>
 
           <p className="text-text-secondary text-base">
-            Delivering top-tier safety, unmatched reliability, and customer-first service across every job site.
+            Delivering safety, compliance, and multi-trade engineering excellence across Dubai.
           </p>
         </motion.div>
 
