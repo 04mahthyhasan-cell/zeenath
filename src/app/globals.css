@@ -1,0 +1,97 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+:root {
+  /* Primary */
+  --primary: #0A3D91;
+  --primary-dark: #062B63;
+  --primary-light: #2563EB;
+
+  /* Secondary */
+  --steel: #6B7280;
+  --silver: #A7ADB5;
+  --light-gray: #E5E7EB;
+
+  /* Accent */
+  --accent-gold: #F4C430;
+  --accent-orange: #F97316;
+  --accent-cyan: #06B6D4;
+
+  /* Backgrounds */
+  --bg: #FFFFFF;
+  --bg-soft: #F8FAFC;
+  --bg-section: #F1F5F9;
+  --bg-dark: #081B33;
+  --bg-dark-alt: #0F172A;
+  --bg-card-dark: #162032;
+  --border-dark: #233248;
+
+  /* Text */
+  --text: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #94A3B8;
+  --text-white: #FFFFFF;
+
+  /* Borders */
+  --border: #E2E8F0;
+
+  /* Status */
+  --success: #16A34A;
+  --warning: #F59E0B;
+  --danger: #DC2626;
+  --info: #0284C7;
+
+  /* Fonts */
+  --font-jakarta: 'Plus Jakarta Sans', sans-serif;
+  --font-kanit: 'Kanit', sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--bg-soft);
+    color: var(--text);
+    font-family: var(--font-jakarta);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-kanit);
+  }
+
+  a {
+    color: var(--primary);
+  }
+
+  a:hover {
+    color: var(--primary-light);
+  }
+}
+
+/* Custom Electrical & Mechanical Cursor Hide default on Desktop */
+@media (pointer: fine) {
+  body, a, button, input, select, textarea, [role="button"] {
+    cursor: none !important;
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.03); }
+}
+
+.animate-glow {
+  animation: pulseGlow 3s infinite ease-in-out;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 4px;
+}
