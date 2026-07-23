@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Phone, Mail, MapPin, ShieldCheck, ArrowRight, Check } from 'lucide-react';
+import { Phone, Mail, MapPin, ShieldCheck, ArrowRight, Check, ExternalLink } from 'lucide-react';
 
 export default function Footer() {
   const [email, setEmail] = useState('');
@@ -21,7 +21,7 @@ export default function Footer() {
   };
 
   return (
-    <footer id="contact" className="bg-[#041529] text-text-muted pt-16 pb-8 border-t border-border-dark relative">
+    <footer id="contact" className="bg-[#041529] text-text-muted pt-16 pb-8 border-t border-border-dark relative z-10">
       <div className="max-w-7xl mx-auto px-4 grid md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
         {/* Col 1: Brand Info & Legal Registration */}
         <div className="lg:col-span-2 space-y-4">
@@ -143,6 +143,41 @@ export default function Footer() {
                 </button>
               </form>
             )}
+          </div>
+        </div>
+      </div>
+
+      {/* Embedded Google Map Section */}
+      <div className="max-w-7xl mx-auto px-4 mb-12">
+        <div className="bg-bg-cardDark p-4 sm:p-6 rounded-3xl border border-border-dark shadow-2xl space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-center gap-2 text-white">
+              <MapPin className="w-5 h-5 text-accent-gold" />
+              <span className="font-heading font-bold text-base">Registered Location — Office 903, Bay Square, Business Bay, Dubai</span>
+            </div>
+            <a
+              href="https://maps.google.com/?q=Bay+Square+Business+Bay+Dubai"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-gold hover:text-accent-goldHover transition"
+            >
+              <span>Open in Google Maps</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
+
+          <div className="relative w-full h-72 rounded-2xl overflow-hidden border border-border-dark shadow-inner">
+            <iframe
+              title="Zeenat Al Kaun Office Location - Bay Square Business Bay Dubai"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3610.1786520337036!2d55.27660527607738!3d25.180373833190867!2m3!1f0!0f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f6832607d7dc5%3A0xb351bf6fb7ec156!2sBay%20Square%2C%20Business%20Bay%20-%20Dubai!5e0!3m2!1sen!2sae!4v1700000000000!5m2!1sen!2sae"
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              allowFullScreen={false}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="w-full h-full filter grayscale contrast-125 brightness-90 hover:grayscale-0 transition duration-500"
+            />
           </div>
         </div>
       </div>

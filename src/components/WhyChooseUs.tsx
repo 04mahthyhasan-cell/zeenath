@@ -38,7 +38,7 @@ export default function WhyChooseUs() {
   ];
 
   return (
-    <section id="why-us" className="py-24 bg-bg-soft relative overflow-hidden">
+    <section id="why-us" className="py-24 bg-bg-soft relative z-10 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 30 }}

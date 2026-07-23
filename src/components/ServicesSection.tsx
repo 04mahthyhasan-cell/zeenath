@@ -54,7 +54,7 @@ export default function ServicesSection({ onOpenQuoteModal }: ServicesSectionPro
   ];
 
   return (
-    <section id="services" className="py-24 bg-bg-soft relative overflow-hidden">
+    <section id="services" className="py-24 bg-bg-soft relative z-10 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4">
         {/* Section Header */}
         <motion.div

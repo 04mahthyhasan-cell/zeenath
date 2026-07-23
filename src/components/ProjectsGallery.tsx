@@ -60,7 +60,7 @@ export default function ProjectsGallery() {
     : projects.filter((p) => p.category === filter);
 
   return (
-    <section id="projects" className="py-24 bg-bg-dark text-white relative overflow-hidden">
+    <section id="projects" className="py-24 bg-bg-dark text-white relative z-10 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4">
         {/* Section Header */}
         <motion.div

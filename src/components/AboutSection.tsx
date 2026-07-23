@@ -6,7 +6,7 @@ import { Award, ShieldCheck, CheckCircle2, Building2, MapPin } from 'lucide-reac
 
 export default function AboutSection() {
   return (
-    <section id="about" className="py-24 bg-white relative overflow-hidden">
+    <section id="about" className="py-24 bg-white relative z-10 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 grid lg:grid-cols-12 gap-12 items-center">
         {/* Left Column */}
         <motion.div

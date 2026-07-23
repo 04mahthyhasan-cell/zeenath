@@ -26,7 +26,7 @@ export default function Testimonials() {
   ];
 
   return (
-    <section className="py-24 bg-bg-dark text-white relative overflow-hidden">
+    <section className="py-24 bg-bg-dark text-white relative z-10 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}

@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Star, ShieldCheck, CheckCircle2, ArrowRight, Zap, Play, X, Phone, Building2 } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { ShieldCheck, CheckCircle2, ArrowRight, Phone, Building2 } from 'lucide-react';
 
 interface HeroProps {
   onOpenQuoteModal: () => void;
@@ -27,13 +27,122 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
     }, 4000);
   };
 
-  return (
-    <section className="relative bg-gradient-to-br from-primary-dark via-primary to-primary-light text-white py-16 lg:py-24 overflow-hidden">
-      {/* Background Overlay */}
-      <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1.5px,transparent_1.5px)] [background-size:28px_28px] pointer-events-none" />
-      <div className="absolute -top-32 -left-32 w-96 h-96 bg-accent-gold/20 rounded-full blur-[120px] pointer-events-none animate-pulse" />
-      <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-accent-cyan/20 rounded-full blur-[120px] pointer-events-none animate-pulse" />
+  // 18 Floating Particles (Sparks / Electrical Data Points)
+  const particles = [
+    { top: '80%', left: '8%', size: 'w-1.5 h-1.5', color: 'bg-accent-gold', duration: '9s', delay: '0s' },
+    { top: '75%', left: '18%', size: 'w-2 h-2', color: 'bg-accent-cyan', duration: '12s', delay: '1.5s' },
+    { top: '85%', left: '28%', size: 'w-1 h-1', color: 'bg-white', duration: '8s', delay: '0.8s' },
+    { top: '70%', left: '38%', size: 'w-2.5 h-2.5', color: 'bg-accent-gold', duration: '14s', delay: '2s' },
+    { top: '90%', left: '48%', size: 'w-1.5 h-1.5', color: 'bg-accent-cyan', duration: '10s', delay: '3.2s' },
+    { top: '82%', left: '58%', size: 'w-2 h-2', color: 'bg-accent-gold', duration: '11s', delay: '1.1s' },
+    { top: '78%', left: '68%', size: 'w-1.5 h-1.5', color: 'bg-white', duration: '13s', delay: '2.5s' },
+    { top: '88%', left: '78%', size: 'w-2 h-2', color: 'bg-accent-cyan', duration: '9.5s', delay: '0.4s' },
+    { top: '72%', left: '88%', size: 'w-1 h-1', color: 'bg-accent-gold', duration: '10.5s', delay: '3s' },
+    { top: '65%', left: '12%', size: 'w-2 h-2', color: 'bg-accent-cyan', duration: '11.5s', delay: '4s' },
+    { top: '60%', left: '24%', size: 'w-1.5 h-1.5', color: 'bg-accent-gold', duration: '8.5s', delay: '2.2s' },
+    { top: '68%', left: '44%', size: 'w-2 h-2', color: 'bg-white', duration: '12.5s', delay: '1.8s' },
+    { top: '62%', left: '54%', size: 'w-1.5 h-1.5', color: 'bg-accent-cyan', duration: '10s', delay: '0.9s' },
+    { top: '64%', left: '74%', size: 'w-2.5 h-2.5', color: 'bg-accent-gold', duration: '13.5s', delay: '3.5s' },
+    { top: '86%', left: '84%', size: 'w-1.5 h-1.5', color: 'bg-accent-cyan', duration: '9s', delay: '1.7s' },
+    { top: '92%', left: '94%', size: 'w-2 h-2', color: 'bg-white', duration: '11s', delay: '2.8s' },
+    { top: '76%', left: '32%', size: 'w-1 h-1', color: 'bg-accent-gold', duration: '10.2s', delay: '4.2s' },
+    { top: '84%', left: '62%', size: 'w-2 h-2', color: 'bg-accent-cyan', duration: '12.8s', delay: '0.3s' },
+  ];
 
+  return (
+    <section className="relative z-10 bg-gradient-to-br from-primary-dark via-primary to-primary-light text-white py-16 lg:py-24 overflow-hidden">
+      {/* ========================================================================= */}
+      {/* SUBTLE ANIMATED BACKGROUND LAYER (z-0, pointer-events-none, low-opacity) */}
+      {/* ========================================================================= */}
+      <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden select-none">
+        {/* Existing Dotted Grid Background */}
+        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1.5px,transparent_1.5px)] [background-size:28px_28px]" />
+
+        {/* 1. Animated Grid Glow Sweep */}
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="w-1/3 h-[200%] absolute -top-1/2 left-0 bg-gradient-to-r from-transparent via-accent-gold/10 to-transparent blur-2xl animate-sweep" />
+        </div>
+
+        {/* 2. Soft Glowing Blobs */}
+        <div className="absolute -top-32 -left-32 w-96 h-96 bg-accent-gold/20 rounded-full blur-[120px] animate-pulse" />
+        <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-accent-cyan/20 rounded-full blur-[120px] animate-pulse" />
+
+        {/* 3. Pulsing Radar / Sonar Rings */}
+        <div className="absolute top-12 left-12 w-64 h-64 flex items-center justify-center">
+          <div className="absolute w-full h-full rounded-full border border-accent-gold/25 animate-radar" style={{ '--radar-delay': '0s' } as React.CSSProperties} />
+          <div className="absolute w-full h-full rounded-full border border-accent-gold/25 animate-radar" style={{ '--radar-delay': '1.8s' } as React.CSSProperties} />
+          <div className="absolute w-full h-full rounded-full border border-accent-gold/25 animate-radar" style={{ '--radar-delay': '3.6s' } as React.CSSProperties} />
+        </div>
+
+        <div className="absolute bottom-12 right-12 w-64 h-64 flex items-center justify-center">
+          <div className="absolute w-full h-full rounded-full border border-accent-cyan/25 animate-radar" style={{ '--radar-delay': '0.9s' } as React.CSSProperties} />
+          <div className="absolute w-full h-full rounded-full border border-accent-cyan/25 animate-radar" style={{ '--radar-delay': '2.7s' } as React.CSSProperties} />
+        </div>
+
+        {/* 4. Drifting Circuit Line SVG Pattern (Stroke Dashoffset Animation) */}
+        <svg className="absolute inset-0 w-full h-full opacity-[0.12]" xmlns="http://www.w3.org/2000/svg">
+          <g fill="none" strokeWidth="1.5" strokeLinecap="round">
+            {/* Gold Circuit Traces */}
+            <path
+              d="M0,120 L250,120 L320,190 L600,190 L650,140 L900,140 L980,220 L1400,220"
+              stroke="#F4C430"
+              className="animate-circuit"
+            />
+            <path
+              d="M100,450 L350,450 L420,380 L750,380 L820,450 L1200,450"
+              stroke="#F4C430"
+              className="animate-circuit"
+              style={{ animationDelay: '-6s' }}
+            />
+            {/* Cyan Circuit Traces */}
+            <path
+              d="M200,300 L500,300 L580,220 L850,220 L920,290 L1500,290"
+              stroke="#06B6D4"
+              className="animate-circuit"
+              style={{ animationDelay: '-12s' }}
+            />
+            <path
+              d="M50,600 L400,600 L480,520 L800,520 L880,590 L1300,590"
+              stroke="#06B6D4"
+              className="animate-circuit"
+              style={{ animationDelay: '-3s' }}
+            />
+          </g>
+          {/* Circuit Nodes / Terminals */}
+          <g fill="#F4C430" opacity="0.3">
+            <circle cx="250" cy="120" r="3.5" />
+            <circle cx="600" cy="190" r="3.5" />
+            <circle cx="900" cy="140" r="3.5" />
+            <circle cx="350" cy="450" r="3.5" />
+            <circle cx="750" cy="380" r="3.5" />
+          </g>
+          <g fill="#06B6D4" opacity="0.3">
+            <circle cx="500" cy="300" r="3.5" />
+            <circle cx="850" cy="220" r="3.5" />
+            <circle cx="400" cy="600" r="3.5" />
+            <circle cx="800" cy="520" r="3.5" />
+          </g>
+        </svg>
+
+        {/* 5. Floating Sparks / Particles */}
+        {particles.map((p, i) => (
+          <div
+            key={i}
+            className={`absolute rounded-full opacity-0 animate-particle ${p.size} ${p.color}`}
+            style={{
+              top: p.top,
+              left: p.left,
+              boxShadow: '0 0 8px currentColor',
+              '--particle-duration': p.duration,
+              '--particle-delay': p.delay,
+            } as React.CSSProperties}
+          />
+        ))}
+      </div>
+
+      {/* ========================================================================= */}
+      {/* MAIN HERO CONTENT GRID (z-10, fully interactive) */}
+      {/* ========================================================================= */}
       <div className="max-w-7xl mx-auto px-4 relative z-10 grid lg:grid-cols-12 gap-12 items-center">
         {/* Left Column */}
         <motion.div

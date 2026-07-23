@@ -6,7 +6,7 @@ interface EmergencyBannerProps {
 
 export default function EmergencyBanner({ onOpenQuoteModal }: EmergencyBannerProps) {
   return (
-    <section className="py-16 bg-gradient-to-r from-primary-dark via-bg-dark to-primary text-white relative overflow-hidden my-12 mx-4 sm:mx-8 lg:mx-auto max-w-7xl rounded-3xl border border-border-dark shadow-2xl">
+    <section className="py-16 bg-gradient-to-r from-primary-dark via-bg-dark to-primary text-white relative z-10 overflow-hidden my-12 mx-4 sm:mx-8 lg:mx-auto max-w-7xl rounded-3xl border border-border-dark shadow-2xl">
       {/* Background Graphic */}
       <div className="absolute inset-0 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px] opacity-10 pointer-events-none" />
 

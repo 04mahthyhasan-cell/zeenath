@@ -15,6 +15,7 @@ import TeamSection from '@/components/TeamSection';
 import QuoteFormModal from '@/components/QuoteFormModal';
 import Footer from '@/components/Footer';
 import CustomCursor from '@/components/CustomCursor';
+import ScrollCurrentEffect from '@/components/ScrollCurrentEffect';
 
 export default function Home() {
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
@@ -25,6 +26,7 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-slate-50 text-slate-900 flex flex-col font-sans overflow-x-hidden relative">
       <CustomCursor />
+      <ScrollCurrentEffect />
       <Header onOpenQuoteModal={openQuoteModal} />
       <Hero onOpenQuoteModal={openQuoteModal} />
       <MarqueeTicker />
