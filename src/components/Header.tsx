@@ -79,8 +79,10 @@ export default function Header({ onOpenQuoteModal }: HeaderProps) {
             <Image
               src="/images/logo/logo.png"
               alt="Zeenat Al Kaun Electro Mechanical Logo"
-              fill
-              className="object-contain object-left transition-transform duration-300 group-hover:scale-[1.02]"
+              width={0}
+              height={0}
+              sizes="100vw"
+              className="object-contain object-left transition-transform duration-300 group-hover:scale-[1.02] absolute h-[201%] w-[139%] left-0 right-0 bottom-0 top-[-35px] md:top-[-41px] text-transparent"
               priority
             />
           </div>

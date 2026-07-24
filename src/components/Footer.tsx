@@ -49,8 +49,10 @@ export default function Footer() {
                 <Image
                   src="/images/logo/logo.png"
                   alt="Zeenat Al Kaun Logo"
-                  fill
-                  className="object-contain object-left"
+                  width={0}
+                  height={0}
+                  sizes="100vw"
+                  className="object-contain object-left absolute h-[201%] w-[139%] left-0 right-0 bottom-0 top-[-35px] md:top-[-41px] text-transparent"
                 />
               </div>
             </Link>
