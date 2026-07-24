@@ -1,9 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { ShieldCheck, CheckCircle2, ArrowRight, Phone, Building2 } from 'lucide-react';
+import { ShieldCheck, CheckCircle2, ArrowRight, Phone, Building2, Zap } from 'lucide-react';
 
 interface HeroProps {
   onOpenQuoteModal: () => void;
@@ -49,25 +48,44 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
     { top: '84%', left: '62%', size: 'w-2 h-2', color: 'bg-accent-cyan', duration: '12.8s', delay: '0.3s' },
   ];
 
+  const stats = [
+    { icon: ShieldCheck, label: 'DED Licensed MEP Contractor' },
+    { icon: ShieldCheck, label: 'Dubai Chamber Registered' },
+    { icon: ShieldCheck, label: 'Commercial Register Certified' },
+  ];
+
   return (
-    <section className="relative z-10 bg-gradient-to-br from-primary-dark via-primary to-primary-light text-white py-16 lg:py-24 overflow-hidden">
-      {/* ========================================================================= */}
-      {/* SUBTLE ANIMATED BACKGROUND LAYER (z-0, pointer-events-none, low-opacity) */}
-      {/* ========================================================================= */}
+    <section className="relative z-10 overflow-hidden text-white py-16 lg:py-24"
+      style={{
+        background: 'linear-gradient(135deg, #041529 0%, #062B63 30%, #0A3D91 65%, #075985 100%)',
+      }}
+    >
+      {/* ================================================================ */}
+      {/* ANIMATED BACKGROUND LAYER                                        */}
+      {/* ================================================================ */}
       <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden select-none">
-        {/* Existing Dotted Grid Background */}
+
+        {/* Radial gold glow center */}
+        <div className="absolute inset-0"
+          style={{
+            background: 'radial-gradient(ellipse 80% 50% at 30% 50%, rgba(244,196,48,0.07) 0%, transparent 70%), radial-gradient(ellipse 60% 40% at 80% 60%, rgba(6,182,212,0.07) 0%, transparent 60%)',
+          }}
+        />
+
+        {/* Dotted grid */}
         <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1.5px,transparent_1.5px)] [background-size:28px_28px]" />
 
-        {/* 1. Animated Grid Glow Sweep */}
+        {/* Sweep beam */}
         <div className="absolute inset-0 overflow-hidden">
-          <div className="w-1/3 h-[200%] absolute -top-1/2 left-0 bg-gradient-to-r from-transparent via-accent-gold/10 to-transparent blur-2xl animate-sweep" />
+          <div className="w-1/3 h-[200%] absolute -top-1/2 left-0 bg-gradient-to-r from-transparent via-accent-gold/8 to-transparent blur-2xl animate-sweep" />
         </div>
 
-        {/* 2. Soft Glowing Blobs */}
-        <div className="absolute -top-32 -left-32 w-96 h-96 bg-accent-gold/20 rounded-full blur-[120px] animate-pulse" />
-        <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-accent-cyan/20 rounded-full blur-[120px] animate-pulse" />
+        {/* Soft glowing blobs */}
+        <div className="absolute -top-32 -left-32 w-[500px] h-[500px] bg-primary/30 rounded-full blur-[130px] animate-pulse" />
+        <div className="absolute -bottom-32 -right-32 w-[500px] h-[500px] bg-accent-cyan/15 rounded-full blur-[130px] animate-pulse" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-accent-gold/5 rounded-full blur-[100px]" />
 
-        {/* 3. Pulsing Radar / Sonar Rings */}
+        {/* Pulsing Radar / Sonar Rings */}
         <div className="absolute top-12 left-12 w-64 h-64 flex items-center justify-center">
           <div className="absolute w-full h-full rounded-full border border-accent-gold/25 animate-radar" style={{ '--radar-delay': '0s' } as React.CSSProperties} />
           <div className="absolute w-full h-full rounded-full border border-accent-gold/25 animate-radar" style={{ '--radar-delay': '1.8s' } as React.CSSProperties} />
@@ -79,52 +97,26 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
           <div className="absolute w-full h-full rounded-full border border-accent-cyan/25 animate-radar" style={{ '--radar-delay': '2.7s' } as React.CSSProperties} />
         </div>
 
-        {/* 4. Drifting Circuit Line SVG Pattern (Stroke Dashoffset Animation) */}
-        <svg className="absolute inset-0 w-full h-full opacity-[0.12]" xmlns="http://www.w3.org/2000/svg">
+        {/* Circuit Line SVG */}
+        <svg className="absolute inset-0 w-full h-full opacity-[0.14]" xmlns="http://www.w3.org/2000/svg">
           <g fill="none" strokeWidth="1.5" strokeLinecap="round">
-            {/* Gold Circuit Traces */}
-            <path
-              d="M0,120 L250,120 L320,190 L600,190 L650,140 L900,140 L980,220 L1400,220"
-              stroke="#F4C430"
-              className="animate-circuit"
-            />
-            <path
-              d="M100,450 L350,450 L420,380 L750,380 L820,450 L1200,450"
-              stroke="#F4C430"
-              className="animate-circuit"
-              style={{ animationDelay: '-6s' }}
-            />
-            {/* Cyan Circuit Traces */}
-            <path
-              d="M200,300 L500,300 L580,220 L850,220 L920,290 L1500,290"
-              stroke="#06B6D4"
-              className="animate-circuit"
-              style={{ animationDelay: '-12s' }}
-            />
-            <path
-              d="M50,600 L400,600 L480,520 L800,520 L880,590 L1300,590"
-              stroke="#06B6D4"
-              className="animate-circuit"
-              style={{ animationDelay: '-3s' }}
-            />
+            <path d="M0,120 L250,120 L320,190 L600,190 L650,140 L900,140 L980,220 L1400,220" stroke="#F4C430" className="animate-circuit" />
+            <path d="M100,450 L350,450 L420,380 L750,380 L820,450 L1200,450" stroke="#F4C430" className="animate-circuit" style={{ animationDelay: '-6s' }} />
+            <path d="M200,300 L500,300 L580,220 L850,220 L920,290 L1500,290" stroke="#06B6D4" className="animate-circuit" style={{ animationDelay: '-12s' }} />
+            <path d="M50,600 L400,600 L480,520 L800,520 L880,590 L1300,590" stroke="#06B6D4" className="animate-circuit" style={{ animationDelay: '-3s' }} />
           </g>
-          {/* Circuit Nodes / Terminals */}
-          <g fill="#F4C430" opacity="0.3">
-            <circle cx="250" cy="120" r="3.5" />
-            <circle cx="600" cy="190" r="3.5" />
-            <circle cx="900" cy="140" r="3.5" />
-            <circle cx="350" cy="450" r="3.5" />
+          <g fill="#F4C430" opacity="0.35">
+            <circle cx="250" cy="120" r="3.5" /><circle cx="600" cy="190" r="3.5" />
+            <circle cx="900" cy="140" r="3.5" /><circle cx="350" cy="450" r="3.5" />
             <circle cx="750" cy="380" r="3.5" />
           </g>
-          <g fill="#06B6D4" opacity="0.3">
-            <circle cx="500" cy="300" r="3.5" />
-            <circle cx="850" cy="220" r="3.5" />
-            <circle cx="400" cy="600" r="3.5" />
-            <circle cx="800" cy="520" r="3.5" />
+          <g fill="#06B6D4" opacity="0.35">
+            <circle cx="500" cy="300" r="3.5" /><circle cx="850" cy="220" r="3.5" />
+            <circle cx="400" cy="600" r="3.5" /><circle cx="800" cy="520" r="3.5" />
           </g>
         </svg>
 
-        {/* 5. Floating Sparks / Particles */}
+        {/* Floating Sparks */}
         {particles.map((p, i) => (
           <div
             key={i}
@@ -132,7 +124,7 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
             style={{
               top: p.top,
               left: p.left,
-              boxShadow: '0 0 8px currentColor',
+              boxShadow: '0 0 10px currentColor, 0 0 20px currentColor',
               '--particle-duration': p.duration,
               '--particle-delay': p.delay,
             } as React.CSSProperties}
@@ -140,48 +132,73 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
         ))}
       </div>
 
-      {/* ========================================================================= */}
-      {/* MAIN HERO CONTENT GRID (z-10, fully interactive) */}
-      {/* ========================================================================= */}
+      {/* ================================================================ */}
+      {/* MAIN HERO CONTENT GRID                                           */}
+      {/* ================================================================ */}
       <div className="max-w-7xl mx-auto px-4 relative z-10 grid lg:grid-cols-12 gap-12 items-center">
+
         {/* Left Column */}
         <motion.div
           initial={{ opacity: 0, x: -40 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, ease: 'easeOut' }}
-          className="lg:col-span-7 space-y-6"
+          className="lg:col-span-7 space-y-7"
         >
+          {/* Badge */}
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.5 }}
-            className="inline-flex items-center gap-2 bg-white/10 border border-white/20 px-4 py-1.5 rounded-full text-accent-gold text-xs md:text-sm font-semibold tracking-wide shadow-glowGold"
+            className="inline-flex items-center gap-2 glass border border-accent-gold/30 px-4 py-1.5 rounded-full text-accent-gold text-xs md:text-sm font-semibold tracking-wide shadow-glowGold"
           >
             <Building2 className="w-4 h-4 text-accent-gold" />
             <span>Zeenat Al Kaun Electro Mechanical L.L.C • Dubai, UAE</span>
           </motion.div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-heading text-white tracking-tight leading-[1.1]">
+          {/* Heading */}
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3, duration: 0.7 }}
+            className="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-heading text-white tracking-tight leading-[1.08]"
+          >
             Trusted Electromechanical &{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent-gold via-amber-200 to-white">
-              Fire Safety Solutions
+            <span className="relative">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent-gold via-amber-200 to-white">
+                Fire Safety Solutions
+              </span>
+              {/* Gold underline accent */}
+              <span className="absolute -bottom-2 left-0 w-full h-0.5 bg-gradient-to-r from-accent-gold to-transparent rounded-full" />
             </span>{' '}
             Across Dubai
-          </h1>
+          </motion.h1>
 
-          <p className="text-slate-200 text-base md:text-lg max-w-2xl leading-relaxed">
+          {/* Description */}
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.45, duration: 0.6 }}
+            className="text-slate-300 text-base md:text-lg max-w-2xl leading-relaxed"
+          >
             DED-licensed MEP contractor specializing in Air-Conditioning & Ventilation, Plumbing, Electromechanical Equipment Maintenance, Electrical Fittings, Fire Retardant Lining Materials, Wallpaper Fixing, and Floor/Wall Tiling.
-          </p>
+          </motion.p>
 
-          {/* Direct Emergency Phone & Circular Badge */}
-          <div className="flex flex-wrap items-center gap-6 pt-2">
+          {/* CTA Row */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.55, duration: 0.6 }}
+            className="flex flex-wrap items-center gap-6 pt-2"
+          >
             <div className="flex items-center gap-4">
               <a
                 href="tel:+971545491252"
-                className="relative group px-6 py-3.5 bg-accent-gold hover:bg-accent-goldHover text-bg-dark font-bold text-sm rounded-xl shadow-glowGold flex items-center gap-2 transition transform hover:-translate-y-0.5"
+                className="relative group px-6 py-3.5 bg-accent-gold hover:bg-accent-goldHover text-bg-dark font-bold text-sm rounded-xl shadow-glowGold flex items-center gap-2 transition-all duration-300 transform hover:-translate-y-1 overflow-hidden"
               >
-                <Phone className="w-4 h-4 fill-current" />
-                <span>Call +971 54 549 1252</span>
+                {/* Shimmer */}
+                <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 pointer-events-none" />
+                <Phone className="w-4 h-4 fill-current relative z-10" />
+                <span className="relative z-10">Call +971 54 549 1252</span>
               </a>
               <div>
                 <span className="block text-sm font-bold font-heading text-white">Direct Line / WhatsApp</span>
@@ -189,8 +206,11 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
               </div>
             </div>
 
-            {/* Rotating Circle Badge */}
-            <div className="relative w-20 h-20 flex items-center justify-center group cursor-pointer" onClick={onOpenQuoteModal}>
+            {/* Rotating Badge */}
+            <div
+              className="relative w-20 h-20 flex items-center justify-center group cursor-pointer animate-float-slow"
+              onClick={onOpenQuoteModal}
+            >
               <motion.div
                 animate={{ rotate: 360 }}
                 transition={{ repeat: Infinity, duration: 15, ease: 'linear' }}
@@ -207,36 +227,51 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
                 <ArrowRight className="w-4 h-4 -rotate-45 group-hover:rotate-0 transition duration-300" />
               </div>
             </div>
-          </div>
+          </motion.div>
 
-          {/* Licensed Verification Stats - Summarized */}
-          <div className="pt-6 border-t border-white/20 flex flex-wrap items-center gap-6 text-xs text-slate-200">
-            <div className="flex items-center gap-2 bg-white/10 px-3.5 py-2 rounded-xl border border-white/15">
-              <ShieldCheck className="w-4 h-4 text-accent-gold" />
-              <span>DED Licensed MEP Contractor</span>
-            </div>
-            <div className="flex items-center gap-2 bg-white/10 px-3.5 py-2 rounded-xl border border-white/15">
-              <ShieldCheck className="w-4 h-4 text-accent-gold" />
-              <span>Dubai Chamber Registered</span>
-            </div>
-            <div className="flex items-center gap-2 bg-white/10 px-3.5 py-2 rounded-xl border border-white/15">
-              <ShieldCheck className="w-4 h-4 text-accent-gold" />
-              <span>Commercial Register Certified</span>
-            </div>
-          </div>
+          {/* Licensed Verification Stats */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.7, duration: 0.6 }}
+            className="pt-6 border-t border-white/15 flex flex-wrap items-center gap-3 text-xs text-slate-200"
+          >
+            {stats.map((stat, i) => {
+              const Icon = stat.icon;
+              return (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.8 + i * 0.1, duration: 0.4 }}
+                  className="flex items-center gap-2 glass px-3.5 py-2 rounded-xl border border-accent-gold/20 hover:border-accent-gold/50 transition duration-300"
+                >
+                  <Icon className="w-4 h-4 text-accent-gold" />
+                  <span>{stat.label}</span>
+                </motion.div>
+              );
+            })}
+          </motion.div>
         </motion.div>
 
-        {/* Right Column: Quote Request Form */}
+        {/* Right Column: Quote Request Form — Glass Card */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.3, ease: 'easeOut' }}
           className="lg:col-span-5"
         >
-          <div className="bg-bg-cardDark/95 backdrop-blur-2xl border border-border-dark p-6 md:p-8 rounded-3xl shadow-2xl relative hover:border-accent-gold/40 transition duration-300">
-            <div className="absolute top-0 right-0 w-28 h-28 bg-accent-gold/10 rounded-bl-full pointer-events-none" />
+          <div className="glass-strong p-6 md:p-8 rounded-3xl shadow-glass relative animate-border-glow">
+            {/* Corner accent */}
+            <div className="absolute top-0 right-0 w-28 h-28 bg-gradient-to-br from-accent-gold/15 to-transparent rounded-bl-full pointer-events-none" />
+            <div className="absolute bottom-0 left-0 w-20 h-20 bg-gradient-to-tr from-accent-cyan/10 to-transparent rounded-tr-full pointer-events-none" />
 
-            <h3 className="text-2xl font-bold font-heading text-white mb-2">Request a Free Quote</h3>
+            {/* Zap icon accent */}
+            <div className="absolute -top-4 -left-4 w-9 h-9 bg-accent-gold rounded-xl flex items-center justify-center shadow-glowGold">
+              <Zap className="w-5 h-5 text-bg-dark fill-current" />
+            </div>
+
+            <h3 className="text-2xl font-bold font-heading text-white mb-2 mt-2">Request a Free Quote</h3>
             <p className="text-xs text-text-muted mb-6">
               Get an official estimate for any of our 7 licensed electromechanical services in Dubai.
             </p>
@@ -263,7 +298,7 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
                     placeholder="e.g. Ahmed Mansoor"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full bg-bg-dark/90 border border-border-dark rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-accent-gold transition"
+                    className="w-full bg-bg-dark/80 border border-border-dark rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-accent-gold focus:shadow-glowGold transition"
                   />
                 </div>
 
@@ -276,7 +311,7 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
                       placeholder="+971 50 000 0000"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className="w-full bg-bg-dark/90 border border-border-dark rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-accent-gold transition"
+                      className="w-full bg-bg-dark/80 border border-border-dark rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-accent-gold focus:shadow-glowGold transition"
                     />
                   </div>
                   <div>
@@ -287,7 +322,7 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
                       placeholder="name@company.ae"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full bg-bg-dark/90 border border-border-dark rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-accent-gold transition"
+                      className="w-full bg-bg-dark/80 border border-border-dark rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-accent-gold focus:shadow-glowGold transition"
                     />
                   </div>
                 </div>
@@ -297,7 +332,7 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
                   <select
                     value={formData.service}
                     onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                    className="w-full bg-bg-dark/90 border border-border-dark rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-accent-gold transition"
+                    className="w-full bg-bg-dark/80 border border-border-dark rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-accent-gold focus:shadow-glowGold transition"
                   >
                     <option value="Air-Conditioning, Ventilations & Air Filtration Systems">1. Air-Conditioning, Ventilations & Filtration</option>
                     <option value="Plumbing & Sanitary Installation">2. Plumbing & Sanitary Installation</option>
@@ -313,10 +348,11 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   type="submit"
-                  className="w-full bg-accent-gold hover:bg-accent-goldHover text-bg-dark font-bold text-sm py-3.5 rounded-xl shadow-glowGold transition flex items-center justify-center gap-2 group"
+                  className="w-full relative overflow-hidden bg-accent-gold hover:bg-accent-goldHover text-bg-dark font-bold text-sm py-3.5 rounded-xl shadow-glowGold transition-all duration-300 flex items-center justify-center gap-2 group"
                 >
-                  <span>Submit Quote Request</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
+                  <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/25 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 pointer-events-none" />
+                  <span className="relative z-10">Submit Quote Request</span>
+                  <ArrowRight className="w-4 h-4 relative z-10 group-hover:translate-x-1 transition" />
                 </motion.button>
               </form>
             )}
