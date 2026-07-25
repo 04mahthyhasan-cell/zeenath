@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { X, CheckCircle2, Zap, ArrowRight, Phone } from 'lucide-react';
+import { X, CheckCircle2, Zap, ArrowRight, Phone, Loader2, AlertCircle } from 'lucide-react';
 
 interface QuoteFormModalProps {
   isOpen: boolean;
@@ -17,17 +17,46 @@ export default function QuoteFormModal({ isOpen, onClose }: QuoteFormModalProps)
     message: '',
   });
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => {
-      setSubmitted(false);
-      setFormData({ name: '', phone: '', email: '', service: 'Air-Conditioning, Ventilations & Air Filtration Systems', message: '' });
-      onClose();
-    }, 2500);
+    setLoading(true);
+    setErrorMessage(null);
+
+    try {
+      const res = await fetch('/api/send-quote', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || 'Failed to submit quote request.');
+      }
+
+      setSubmitted(true);
+      setTimeout(() => {
+        setSubmitted(false);
+        setFormData({
+          name: '',
+          phone: '',
+          email: '',
+          service: 'Air-Conditioning, Ventilations & Air Filtration Systems',
+          message: '',
+        });
+        onClose();
+      }, 3000);
+    } catch (err: any) {
+      setErrorMessage(err.message || 'An error occurred while submitting your request.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -52,11 +81,18 @@ export default function QuoteFormModal({ isOpen, onClose }: QuoteFormModalProps)
             <CheckCircle2 className="w-16 h-16 text-status-success mx-auto animate-bounce" />
             <h4 className="text-xl font-bold text-white">Request Received!</h4>
             <p className="text-sm text-slate-300">
-              Our Dubai engineering team will review your inquiry and contact you shortly.
+              Thank you! Our Dubai engineering team will review your inquiry and contact you shortly.
             </p>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
+            {errorMessage && (
+              <div className="bg-red-500/10 border border-red-500/30 p-3 rounded-xl flex items-center gap-2 text-xs text-red-400">
+                <AlertCircle className="w-4 h-4 flex-shrink-0" />
+                <span>{errorMessage}</span>
+              </div>
+            )}
+
             <div>
               <label className="block text-xs font-semibold text-slate-300 mb-1">Full Name</label>
               <input
@@ -112,7 +148,7 @@ export default function QuoteFormModal({ isOpen, onClose }: QuoteFormModalProps)
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">Project / Scope Details</label>
+              <label className="block text-xs font-semibold text-slate-300 mb-1">Project / Scope Details (Optional)</label>
               <textarea
                 rows={3}
                 placeholder="Describe your location, scope, or emergency requirements..."
@@ -124,16 +160,26 @@ export default function QuoteFormModal({ isOpen, onClose }: QuoteFormModalProps)
 
             <button
               type="submit"
-              className="w-full bg-accent-gold hover:bg-accent-goldHover text-bg-dark font-bold text-sm py-3 rounded-xl shadow-glowGold transition flex items-center justify-center gap-2 [cursor:pointer_!important]"
+              disabled={loading}
+              className="w-full bg-accent-gold hover:bg-accent-goldHover disabled:opacity-75 disabled:cursor-not-allowed text-bg-dark font-bold text-sm py-3 rounded-xl shadow-glowGold transition flex items-center justify-center gap-2 [cursor:pointer_!important]"
             >
-              <span>Submit Request</span>
-              <ArrowRight className="w-4 h-4" />
+              {loading ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin text-bg-dark" />
+                  <span>Sending Request...</span>
+                </>
+              ) : (
+                <>
+                  <span>Submit Request</span>
+                  <ArrowRight className="w-4 h-4" />
+                </>
+              )}
             </button>
 
             <div className="text-center pt-1">
-              <a href="tel:+971545491252" className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-accent-gold transition [cursor:pointer_!important]">
+              <a href="tel:+971551618580" className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-accent-gold transition [cursor:pointer_!important]">
                 <Phone className="w-3.5 h-3.5 text-accent-gold" />
-                <span>Or Call +971 54 549 1252 Directly</span>
+                <span>Or Call +971 55 161 8580 Directly</span>
               </a>
             </div>
           </form>

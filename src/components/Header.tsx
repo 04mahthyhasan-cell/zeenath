@@ -42,14 +42,14 @@ export default function Header({ onOpenQuoteModal }: HeaderProps) {
       <div className="bg-bg-dark text-slate-300 py-2 px-4 text-xs border-b border-border-dark">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 text-slate-300">
-            <a href="tel:+971545491252" className="flex items-center gap-1.5 hover:text-accent-gold transition group">
+            <a href="tel:+971551618580" className="flex items-center gap-1.5 hover:text-accent-gold transition group">
               <Phone className="w-3.5 h-3.5 text-accent-cyan group-hover:text-accent-gold transition" />
-              <span>+971 54 549 1252</span>
+              <span>+971 55 161 8580</span>
             </a>
             <span className="hidden sm:inline text-slate-700">|</span>
-            <a href="mailto:zeenatal789@gmail.com" className="flex items-center gap-1.5 hover:text-accent-gold transition group">
+            <a href="mailto:info@zeenatkaun.ae" className="flex items-center gap-1.5 hover:text-accent-gold transition group">
               <Mail className="w-3.5 h-3.5 text-accent-cyan group-hover:text-accent-gold transition" />
-              <span>zeenatal789@gmail.com</span>
+              <span>info@zeenatkaun.ae</span>
             </a>
             <span className="hidden lg:inline text-slate-700">|</span>
             <div className="hidden lg:flex items-center gap-1.5 text-slate-400">
@@ -160,11 +160,11 @@ export default function Header({ onOpenQuoteModal }: HeaderProps) {
               ))}
               <div className="pt-4 border-t border-border-dark space-y-3">
                 <a
-                  href="tel:+971545491252"
+                  href="tel:+971551618580"
                   className="w-full flex items-center justify-center gap-2 bg-primary text-white font-bold py-3 rounded-xl hover:bg-primary-light transition"
                 >
                   <Phone className="w-4 h-4" />
-                  <span>Call +971 54 549 1252</span>
+                  <span>Call +971 55 161 8580</span>
                 </a>
                 <button
                   onClick={() => {

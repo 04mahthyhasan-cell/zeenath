@@ -78,14 +78,7 @@
   }
 }
 
-/* =========================================================== */
-/* CUSTOM CURSOR — Hide default on Desktop (pointer devices)   */
-/* =========================================================== */
-@media (pointer: fine) {
-  body, a, button, input, select, textarea, [role="button"] {
-    cursor: none !important;
-  }
-}
+
 
 /* =========================================================== */
 /* PULSE GLOW (generic section badge / icon glow)              */

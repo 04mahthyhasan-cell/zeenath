@@ -3,20 +3,43 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Phone, Mail, MapPin, ShieldCheck, ArrowRight, Check, ExternalLink } from 'lucide-react';
+import { Phone, Mail, MapPin, ShieldCheck, ArrowRight, Check, ExternalLink, Loader2, AlertCircle } from 'lucide-react';
 
 export default function Footer() {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (email) {
+    if (!email) return;
+
+    setLoading(true);
+    setErrorMessage(null);
+
+    try {
+      const res = await fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || 'Failed to subscribe to updates.');
+      }
+
       setSubscribed(true);
+      setEmail('');
       setTimeout(() => {
         setSubscribed(false);
-        setEmail('');
-      }, 3000);
+      }, 4000);
+    } catch (err: any) {
+      setErrorMessage(err.message || 'An error occurred while subscribing.');
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -151,14 +174,14 @@ export default function Footer() {
               </div>
               <div className="flex items-center gap-2 text-xs">
                 <Phone className="w-4 h-4 text-accent-gold flex-shrink-0" />
-                <a href="tel:+971545491252" className="text-slate-300 hover:text-accent-gold transition">
-                  +971 54 549 1252
+                <a href="tel:+971551618580" className="text-slate-300 hover:text-accent-gold transition">
+                  +971 55 161 8580
                 </a>
               </div>
               <div className="flex items-center gap-2 text-xs">
                 <Mail className="w-4 h-4 text-accent-gold flex-shrink-0" />
-                <a href="mailto:zeenatal789@gmail.com" className="text-slate-300 hover:text-accent-gold transition">
-                  zeenatal789@gmail.com
+                <a href="mailto:info@zeenatkaun.ae" className="text-slate-300 hover:text-accent-gold transition">
+                  info@zeenatkaun.ae
                 </a>
               </div>
             </div>
@@ -169,10 +192,16 @@ export default function Footer() {
               {subscribed ? (
                 <div className="flex items-center gap-2 text-status-success text-xs font-bold glass-dark p-2.5 rounded-xl border border-status-success/30">
                   <Check className="w-4 h-4" />
-                  <span>Subscribed!</span>
+                  <span>Subscribed! Check your inbox.</span>
                 </div>
               ) : (
                 <form onSubmit={handleSubscribe} className="space-y-2">
+                  {errorMessage && (
+                    <div className="bg-red-500/10 border border-red-500/30 p-2 rounded-lg flex items-center gap-1.5 text-[11px] text-red-400">
+                      <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />
+                      <span>{errorMessage}</span>
+                    </div>
+                  )}
                   <input
                     type="email"
                     required
@@ -183,11 +212,21 @@ export default function Footer() {
                   />
                   <button
                     type="submit"
-                    className="w-full relative overflow-hidden bg-accent-gold text-bg-dark font-bold text-xs py-2.5 rounded-xl hover:bg-accent-goldHover transition flex items-center justify-center gap-1.5 group shadow-glowGold"
+                    disabled={loading}
+                    className="w-full relative overflow-hidden bg-accent-gold text-bg-dark font-bold text-xs py-2.5 rounded-xl hover:bg-accent-goldHover disabled:opacity-75 disabled:cursor-not-allowed transition flex items-center justify-center gap-1.5 group shadow-glowGold"
                   >
                     <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/25 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 pointer-events-none" />
-                    <span className="relative z-10">Subscribe</span>
-                    <ArrowRight className="w-3.5 h-3.5 relative z-10" />
+                    {loading ? (
+                      <>
+                        <Loader2 className="w-3.5 h-3.5 animate-spin text-bg-dark relative z-10" />
+                        <span className="relative z-10">Subscribing...</span>
+                      </>
+                    ) : (
+                      <>
+                        <span className="relative z-10">Subscribe</span>
+                        <ArrowRight className="w-3.5 h-3.5 relative z-10" />
+                      </>
+                    )}
                   </button>
                 </form>
               )}

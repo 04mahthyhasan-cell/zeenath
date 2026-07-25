@@ -28,11 +28,11 @@ export default function EmergencyBanner({ onOpenQuoteModal }: EmergencyBannerPro
 
           <div className="flex flex-wrap items-center gap-4 pt-2">
             <a
-              href="tel:+971545491252"
+              href="tel:+971551618580"
               className="inline-flex items-center gap-2 bg-accent-gold text-bg-dark font-bold text-sm px-6 py-3.5 rounded-xl shadow-glowGold hover:bg-accent-goldHover transition transform hover:-translate-y-0.5"
             >
               <Phone className="w-4 h-4 fill-current" />
-              <span>Call +971 54 549 1252</span>
+              <span>Call +971 55 161 8580</span>
             </a>
 
             <button

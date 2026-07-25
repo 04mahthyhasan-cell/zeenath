@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ShieldCheck, CheckCircle2, ArrowRight, Phone, Building2, Zap } from 'lucide-react';
+import { ShieldCheck, CheckCircle2, ArrowRight, Phone, Building2, Zap, Loader2, AlertCircle } from 'lucide-react';
 
 interface HeroProps {
   onOpenQuoteModal: () => void;
@@ -14,16 +14,43 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
     phone: '',
     email: '',
     service: 'Air-Conditioning, Ventilations & Air Filtration Systems',
+    message: '',
   });
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => {
-      setSubmitted(false);
-      setFormData({ name: '', phone: '', email: '', service: 'Air-Conditioning, Ventilations & Air Filtration Systems' });
-    }, 4000);
+    setLoading(true);
+    setErrorMessage(null);
+
+    try {
+      const res = await fetch('/api/send-quote', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || 'Failed to submit quote request.');
+      }
+
+      setSubmitted(true);
+      setFormData({
+        name: '',
+        phone: '',
+        email: '',
+        service: 'Air-Conditioning, Ventilations & Air Filtration Systems',
+        message: '',
+      });
+    } catch (err: any) {
+      setErrorMessage(err.message || 'An error occurred while submitting your request.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   // 18 Floating Particles (Sparks / Electrical Data Points)
@@ -190,13 +217,13 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
           >
             <div className="flex items-center gap-4">
               <a
-                href="tel:+971545491252"
+                href="tel:+971551618580"
                 className="relative group px-6 py-3.5 bg-accent-gold hover:bg-accent-goldHover text-bg-dark font-bold text-sm rounded-xl shadow-glowGold flex items-center gap-2 transition-all duration-300 transform hover:-translate-y-1 overflow-hidden"
               >
                 {/* Shimmer */}
                 <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 pointer-events-none" />
                 <Phone className="w-4 h-4 fill-current relative z-10" />
-                <span className="relative z-10">Call +971 54 549 1252</span>
+                <span className="relative z-10">Call +971 55 161 8580</span>
               </a>
               <div>
                 <span className="block text-sm font-bold font-heading text-white">Direct Line / WhatsApp</span>
@@ -283,11 +310,25 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
                 <CheckCircle2 className="w-12 h-12 text-status-success mx-auto animate-bounce" />
                 <h4 className="font-bold text-lg text-white">Quote Request Received!</h4>
                 <p className="text-xs text-slate-300">
-                  Thank you! Our Dubai engineering team will review your inquiry and contact you shortly.
+                  Thank you! Our Dubai engineering team will review your inquiry and contact you shortly. A confirmation email has been sent to <strong className="text-white">{formData.email || 'your email'}</strong>.
                 </p>
+                <button
+                  type="button"
+                  onClick={() => setSubmitted(false)}
+                  className="text-xs text-accent-gold underline hover:text-white transition pt-2"
+                >
+                  Submit another request
+                </button>
               </motion.div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
+                {errorMessage && (
+                  <div className="bg-red-500/10 border border-red-500/30 p-3 rounded-xl flex items-center gap-2 text-xs text-red-400">
+                    <AlertCircle className="w-4 h-4 flex-shrink-0" />
+                    <span>{errorMessage}</span>
+                  </div>
+                )}
+
                 <div>
                   <label className="block text-xs font-semibold text-slate-300 mb-1">Full Name</label>
                   <input
@@ -342,15 +383,36 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
                   </select>
                 </div>
 
+                <div>
+                  <label className="block text-xs font-semibold text-slate-300 mb-1">Project / Scope Details (Optional)</label>
+                  <textarea
+                    rows={2}
+                    placeholder="Location, building type, timeline, or scope details..."
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    className="w-full bg-bg-dark/80 border border-border-dark rounded-xl px-4 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-accent-gold focus:shadow-glowGold transition resize-none"
+                  />
+                </div>
+
                 <motion.button
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
+                  whileHover={{ scale: loading ? 1 : 1.02 }}
+                  whileTap={{ scale: loading ? 1 : 0.98 }}
                   type="submit"
-                  className="w-full relative overflow-hidden bg-accent-gold hover:bg-accent-goldHover text-bg-dark font-bold text-sm py-3.5 rounded-xl shadow-glowGold transition-all duration-300 flex items-center justify-center gap-2 group"
+                  disabled={loading}
+                  className="w-full relative overflow-hidden bg-accent-gold hover:bg-accent-goldHover disabled:opacity-75 disabled:cursor-not-allowed text-bg-dark font-bold text-sm py-3.5 rounded-xl shadow-glowGold transition-all duration-300 flex items-center justify-center gap-2 group"
                 >
                   <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/25 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 pointer-events-none" />
-                  <span className="relative z-10">Submit Quote Request</span>
-                  <ArrowRight className="w-4 h-4 relative z-10 group-hover:translate-x-1 transition" />
+                  {loading ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin text-bg-dark relative z-10" />
+                      <span className="relative z-10">Sending Request...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span className="relative z-10">Submit Quote Request</span>
+                      <ArrowRight className="w-4 h-4 relative z-10 group-hover:translate-x-1 transition" />
+                    </>
+                  )}
                 </motion.button>
               </form>
             )}
