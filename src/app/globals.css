@@ -45,6 +45,16 @@
   /* Fonts */
   --font-jakarta: 'Plus Jakarta Sans', sans-serif;
   --font-kanit: 'Kanit', sans-serif;
+
+  /* Glassmorphism */
+  --glass-bg: rgba(22, 32, 50, 0.72);
+  --glass-border: rgba(244, 196, 48, 0.18);
+  --glass-blur: 18px;
+
+  /* Gradients (CSS vars for use in inline styles) */
+  --gradient-industrial: linear-gradient(135deg, #062B63 0%, #0A3D91 50%, #0ea5e9 100%);
+  --gradient-electric: linear-gradient(135deg, #0A3D91 0%, #06B6D4 100%);
+  --gradient-gold: linear-gradient(135deg, #F4C430 0%, #F97316 100%);
 }
 
 @layer base {
@@ -68,13 +78,11 @@
   }
 }
 
-/* Custom Electrical & Mechanical Cursor Hide default on Desktop */
-@media (pointer: fine) {
-  body, a, button, input, select, textarea, [role="button"] {
-    cursor: none !important;
-  }
-}
 
+
+/* =========================================================== */
+/* PULSE GLOW (generic section badge / icon glow)              */
+/* =========================================================== */
 @keyframes pulseGlow {
   0%, 100% { opacity: 0.8; transform: scale(1); }
   50% { opacity: 1; transform: scale(1.03); }
@@ -84,7 +92,9 @@
   animation: pulseGlow 3s infinite ease-in-out;
 }
 
-/* Hero Engineering & Electrical Background Animations */
+/* =========================================================== */
+/* HERO ENGINEERING BACKGROUND ANIMATIONS                      */
+/* =========================================================== */
 @keyframes circuitTrace {
   0% { stroke-dashoffset: 1000; }
   100% { stroke-dashoffset: 0; }
@@ -147,19 +157,161 @@
   animation: sweepBeam 10s ease-in-out infinite;
 }
 
-/* Reduced Motion Accessibility */
+/* =========================================================== */
+/* GLASSMORPHISM SHEEN SHIMMER                                 */
+/* =========================================================== */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.shimmer-gold {
+  background: linear-gradient(90deg, #F4C430 0%, #ffe08a 40%, #F4C430 60%, #E6B800 100%);
+  background-size: 200% auto;
+  animation: shimmer 2.5s linear infinite;
+}
+
+/* =========================================================== */
+/* FLOATING ANIMATION (for decorative elements)               */
+/* =========================================================== */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float 9s ease-in-out infinite;
+}
+
+/* =========================================================== */
+/* BORDER GLOW PULSE                                           */
+/* =========================================================== */
+@keyframes borderGlow {
+  0%, 100% {
+    box-shadow:
+      0 0 8px rgba(244, 196, 48, 0.2),
+      0 0 20px rgba(244, 196, 48, 0.1),
+      inset 0 0 8px rgba(244, 196, 48, 0.03);
+  }
+  50% {
+    box-shadow:
+      0 0 20px rgba(244, 196, 48, 0.5),
+      0 0 40px rgba(244, 196, 48, 0.25),
+      inset 0 0 20px rgba(244, 196, 48, 0.08);
+  }
+}
+
+.animate-border-glow {
+  animation: borderGlow 2.5s ease-in-out infinite;
+}
+
+/* =========================================================== */
+/* NAV LINK UNDERLINE SLIDE                                    */
+/* =========================================================== */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--gradient-gold);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.nav-link-underline:hover::after {
+  width: 100%;
+}
+
+/* =========================================================== */
+/* SERVICE CARD GLOW BORDER                                    */
+/* =========================================================== */
+@keyframes gradientBorder {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.card-glow-border {
+  position: relative;
+}
+
+.card-glow-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #F4C430, #06B6D4, #0A3D91, #F4C430);
+  background-size: 300% 300%;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: -1;
+  animation: gradientBorder 4s ease infinite;
+}
+
+.card-glow-border:hover::before {
+  opacity: 1;
+}
+
+/* =========================================================== */
+/* PROCESS STEP CONNECTOR LINE                                 */
+/* =========================================================== */
+@keyframes dashFlow {
+  0% { stroke-dashoffset: 40; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.animate-dash-flow {
+  stroke-dasharray: 8 4;
+  animation: dashFlow 0.8s linear infinite;
+}
+
+/* =========================================================== */
+/* FADE IN / SLIDE UTILITIES                                   */
+/* =========================================================== */
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes slideUp {
+  0% { transform: translateY(20px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.animate-fade-in { animation: fadeIn 0.6s ease-out; }
+.animate-slide-up { animation: slideUp 0.6s ease-out; }
+
+/* =========================================================== */
+/* REDUCED MOTION ACCESSIBILITY                                */
+/* =========================================================== */
 @media (prefers-reduced-motion: reduce) {
   .animate-circuit,
   .animate-particle,
   .animate-radar,
   .animate-sweep,
-  .animate-glow {
+  .animate-glow,
+  .animate-float,
+  .animate-float-slow,
+  .animate-border-glow,
+  .shimmer-gold {
     animation: none !important;
     transform: none !important;
   }
 }
 
-/* Custom scrollbar */
+/* =========================================================== */
+/* CUSTOM SCROLLBAR                                            */
+/* =========================================================== */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -167,6 +319,9 @@
   background: var(--bg-dark);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--primary);
+  background: linear-gradient(to bottom, var(--primary), var(--accent-gold));
   border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-gold);
 }
