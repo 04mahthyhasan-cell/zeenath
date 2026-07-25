@@ -41,13 +41,13 @@ export default function Header({ onOpenQuoteModal }: HeaderProps) {
       {/* Top Bar */}
       <div className="bg-bg-dark text-slate-300 py-2 px-4 text-xs border-b border-border-dark">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
-          <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 text-slate-300">
-            <a href="tel:+971551618580" className="flex items-center gap-1.5 hover:text-accent-gold transition group">
+          <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 text-white">
+            <a href="tel:+971551618580" className="flex items-center gap-1.5 text-white hover:text-accent-gold transition group">
               <Phone className="w-3.5 h-3.5 text-accent-cyan group-hover:text-accent-gold transition" />
               <span>+971 55 161 8580</span>
             </a>
             <span className="hidden sm:inline text-slate-700">|</span>
-            <a href="mailto:info@zeenatkaun.ae" className="flex items-center gap-1.5 hover:text-accent-gold transition group">
+            <a href="mailto:info@zeenatkaun.ae" className="flex items-center gap-1.5 text-white hover:text-accent-gold transition group">
               <Mail className="w-3.5 h-3.5 text-accent-cyan group-hover:text-accent-gold transition" />
               <span>info@zeenatkaun.ae</span>
             </a>
