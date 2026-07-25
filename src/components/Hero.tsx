@@ -167,8 +167,6 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent-gold via-amber-200 to-white">
                 Fire Safety Solutions
               </span>
-              {/* Gold underline accent */}
-              <span className="absolute -bottom-2 left-0 w-full h-0.5 bg-gradient-to-r from-accent-gold to-transparent rounded-full" />
             </span>{' '}
             Across Dubai
           </motion.h1>

@@ -75,7 +75,7 @@ export default function Header({ onOpenQuoteModal }: HeaderProps) {
       >
         {/* Brand Logo */}
         <Link href="/" className="flex items-center gap-3 group my-1">
-          <div className="relative w-64 h-16 sm:w-72 sm:h-20 md:w-80 md:h-20 flex items-center">
+          <div className="relative w-48 h-16 sm:w-56 sm:h-20 md:w-64 md:h-20 flex items-center">
             <Image
               src="/images/logo/logo.png"
               alt="Zeenat Al Kaun Electro Mechanical Logo"
